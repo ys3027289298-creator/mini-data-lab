@@ -1,5 +1,11 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bench:index": "node bench/index-plan-sim.mjs",
+    "verify:index": "node index/verify.mjs",
+    "bench:all": "node bench/index-plan-sim.mjs && node index/verify.mjs"
+  }
 }
