@@ -1,5 +1,11 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo:schema": "node schema/examples/evolution-demo.mjs",
+    "verify:schema": "node schema/verify.mjs",
+    "verify": "bash verify.sh"
+  }
 }
