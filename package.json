@@ -1,5 +1,11 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bench:cdc": "node bench/cdc-replay-sim.mjs",
+    "verify:cdc": "node cdc/verify.mjs",
+    "bench:all": "node bench/cdc-replay-sim.mjs && node cdc/verify.mjs"
+  }
 }
