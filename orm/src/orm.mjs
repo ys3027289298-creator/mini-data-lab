@@ -42,3 +42,33 @@ export function detectNPlusOne(queries, { threshold = 3 } = {}) {
 export function nestingDepth(path) {
   return String(path).split('.').filter(Boolean).length;
 }
+
+// 血缘埋点：ORM 生成的查询在日志里是参数化的、看不出读了哪张表，
+// 所以在 ORM 层上报「这次查询实际访问的实体」，实体 -> 表由元数据定出
+export function createAccessProbe(entityToTable, { onRead } = {}) {
+  const reads = new Map(); // entity -> { table, lastTs, count }
+  return {
+    // 一次查询访问了一批实体，逐个上报
+    track(entities, ts = 0) {
+      for (const e of entities) {
+        const cur = reads.get(e);
+        reads.set(e, {
+          table: entityToTable[e] ?? null,
+          lastTs: Math.max(cur?.lastTs ?? -Infinity, ts),
+          count: (cur?.count ?? 0) + 1,
+        });
+      }
+      onRead?.(entities);
+    },
+    // 实际读到的表（去重排序），接进血缘图当读取边
+    tables() {
+      return [...new Set([...reads.values()].map((r) => r.table).filter(Boolean))].sort();
+    },
+    // 元数据里没有映射的实体，说明埋点范围有缺口
+    unmapped() {
+      return [...reads.entries()].filter(([, r]) => r.table === null).map(([e]) => e).sort();
+    },
+    lastRead(entity) { return reads.get(entity)?.lastTs ?? null; },
+    stats() { return { entities: reads.size, queries: [...reads.values()].reduce((s, r) => s + r.count, 0) }; },
+  };
+}

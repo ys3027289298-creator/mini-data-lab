@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createLoader, detectNPlusOne, nestingDepth } from '../src/orm.mjs';
+import { createLoader, detectNPlusOne, nestingDepth, createAccessProbe } from '../src/orm.mjs';
 
 const rows = [{ id: 1, n: 'a' }, { id: 2, n: 'b' }, { id: 3, n: 'c' }];
 const mk = () => createLoader(async (ids) => rows.filter((r) => ids.includes(r.id)));
@@ -58,4 +58,34 @@ test('嵌套深度', () => {
 });
 test('空路径深度为 0', () => {
   assert.equal(nestingDepth(''), 0);
+});
+
+const meta = { Order: 'ods_orders', Pay: 'ods_pay' };
+
+test('埋点上报实体并映射到表', () => {
+  const p = createAccessProbe(meta);
+  p.track(['Order', 'Pay'], 100);
+  assert.deepEqual(p.tables(), ['ods_orders', 'ods_pay']);
+});
+
+test('实体到表的映射由元数据定出', () => {
+  const p = createAccessProbe(meta);
+  p.track(['Order'], 1);
+  p.track(['Ghost'], 2); // 元数据里没有
+  assert.deepEqual(p.unmapped(), ['Ghost']);
+  assert.deepEqual(p.tables(), ['ods_orders']);
+});
+
+test('记录最后访问时间且不回退', () => {
+  const p = createAccessProbe(meta);
+  p.track(['Order'], 100);
+  p.track(['Order'], 50);
+  assert.equal(p.lastRead('Order'), 100);
+});
+
+test('统计查询次数', () => {
+  const p = createAccessProbe(meta);
+  p.track(['Order', 'Pay'], 1);
+  p.track(['Order'], 2);
+  assert.deepEqual(p.stats(), { entities: 2, queries: 3 });
 });
