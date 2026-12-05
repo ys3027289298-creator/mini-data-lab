@@ -32,3 +32,6 @@ export function createPartitions({ unit = 'day', prefix = 'p' } = {}) {
 export function tooMany(count, { max = 1000 } = {}) {
   return { tooMany: count > max, count, max };
 }
+
+// 分区裁剪调优模型（键对齐 / 统计刷新 / 宽限分区 / 迁移并发 / 粒度取舍 / 范围vs哈希 / 重放确定性）
+export * from './tuning.mjs';

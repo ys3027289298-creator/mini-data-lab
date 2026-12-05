@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "deterministic": true,
+  "fixedNow": {
+    "ts": 1796558400000,
+    "iso": "2026-12-06T12:00:00.000Z",
+    "lastMonthKey": "202611",
+    "queryRange": {
+      "from": 1793491200000,
+      "to": 1796083200000,
+      "fromIso": "2026-11-01T00:00:00.000Z",
+      "toIso": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "headline": {
+    "partitionKey": {
+      "chosen": "order_time",
+      "field": "order_time",
+      "queryField": "order_time",
+      "aligned": true,
+      "legacyKey": "create_time",
+      "canonicalScanSet": [
+        "p_202611",
+        "p_grace"
+      ],
+      "canonicalScanCount": 2,
+      "totalPartitions": 38,
+      "pruningRate": 0.947368
+    },
+    "statsRefresh": {
+      "creationPeriodDays": 30,
+      "creationRatePerDay": 0.033333,
+      "refreshesPerCreationCycle": 30,
+      "intervalHours": 24,
+      "intervalMinutes": 1440,
+      "scheduledPerDay": 1,
+      "creationFloorIntervalHours": 720,
+      "eventDrivenCollect": true,
+      "collectSecondsPerNewPartition": 5.15
+    },
+    "gracePartition": {
+      "windowDays": 7,
+      "targetCoverage": 0.995,
+      "coverage": 0.995,
+      "p99LagDays": 5,
+      "p995LagDays": 7,
+      "range": {
+        "lo": 1795478400000,
+        "hi": 1796083200000,
+        "loIso": "2026-11-24T00:00:00.000Z",
+        "hiIso": "2026-12-01T00:00:00.000Z",
+        "loKey": "20261124",
+        "hiKey": "20261201"
+      }
+    }
+  },
+  "incidentConfigs": [
+    {
+      "id": "C0-legacy-key-mismatch",
+      "title": "现状：键=create_time，查询只过滤 order_time",
+      "scannedCount": 38,
+      "prunedCount": 0,
+      "totalPartitions": 38,
+      "pruningRate": 0,
+      "scannedNames": [
+        "p_202312",
+        "p_202401",
+        "p_202402",
+        "p_202403",
+        "p_202404",
+        "p_202405",
+        "p_202406",
+        "p_202407",
+        "p_202408",
+        "p_202409",
+        "p_202410",
+        "p_202411",
+        "p_202412",
+        "p_202501",
+        "p_202502",
+        "p_202503",
+        "p_202504",
+        "p_202505",
+        "p_202506",
+        "p_202507",
+        "p_202508",
+        "p_202509",
+        "p_202510",
+        "p_202511",
+        "p_202512",
+        "p_202601",
+        "p_202602",
+        "p_202603",
+        "p_202604",
+        "p_202605",
+        "p_202606",
+        "p_202607",
+        "p_202608",
+        "p_202609",
+        "p_202610",
+        "p_202611",
+        "p_202612",
+        "p_default"
+      ],
+      "scannedRows": 91703544,
+      "reasons": {
+        "p_202312": "partition-key-not-in-predicate",
+        "p_202401": "partition-key-not-in-predicate",
+        "p_202402": "partition-key-not-in-predicate",
+        "p_202403": "partition-key-not-in-predicate",
+        "p_202404": "partition-key-not-in-predicate",
+        "p_202405": "partition-key-not-in-predicate",
+        "p_202406": "partition-key-not-in-predicate",
+        "p_202407": "partition-key-not-in-predicate",
+        "p_202408": "partition-key-not-in-predicate",
+        "p_202409": "partition-key-not-in-predicate",
+        "p_202410": "partition-key-not-in-predicate",
+        "p_202411": "partition-key-not-in-predicate",
+        "p_202412": "partition-key-not-in-predicate",
+        "p_202501": "partition-key-not-in-predicate",
+        "p_202502": "partition-key-not-in-predicate",
+        "p_202503": "partition-key-not-in-predicate",
+        "p_202504": "partition-key-not-in-predicate",
+        "p_202505": "partition-key-not-in-predicate",
+        "p_202506": "partition-key-not-in-predicate",
+        "p_202507": "partition-key-not-in-predicate",
+        "p_202508": "partition-key-not-in-predicate",
+        "p_202509": "partition-key-not-in-predicate",
+        "p_202510": "partition-key-not-in-predicate",
+        "p_202511": "partition-key-not-in-predicate",
+        "p_202512": "partition-key-not-in-predicate",
+        "p_202601": "partition-key-not-in-predicate",
+        "p_202602": "partition-key-not-in-predicate",
+        "p_202603": "partition-key-not-in-predicate",
+        "p_202604": "partition-key-not-in-predicate",
+        "p_202605": "partition-key-not-in-predicate",
+        "p_202606": "partition-key-not-in-predicate",
+        "p_202607": "partition-key-not-in-predicate",
+        "p_202608": "partition-key-not-in-predicate",
+        "p_202609": "partition-key-not-in-predicate",
+        "p_202610": "partition-key-not-in-predicate",
+        "p_202611": "partition-key-not-in-predicate",
+        "p_202612": "partition-key-not-in-predicate",
+        "p_default": "partition-key-not-in-predicate"
+      }
+    },
+    {
+      "id": "C1-dual-predicate",
+      "title": "临时：同时带 order_time 与 create_time",
+      "scannedCount": 3,
+      "prunedCount": 35,
+      "totalPartitions": 38,
+      "pruningRate": 0.921053,
+      "scannedNames": [
+        "p_202611",
+        "p_202612",
+        "p_default"
+      ],
+      "scannedRows": 49894366,
+      "reasons": {
+        "p_202312": "disjoint",
+        "p_202401": "disjoint",
+        "p_202402": "disjoint",
+        "p_202403": "disjoint",
+        "p_202404": "disjoint",
+        "p_202405": "disjoint",
+        "p_202406": "disjoint",
+        "p_202407": "disjoint",
+        "p_202408": "disjoint",
+        "p_202409": "disjoint",
+        "p_202410": "disjoint",
+        "p_202411": "disjoint",
+        "p_202412": "disjoint",
+        "p_202501": "disjoint",
+        "p_202502": "disjoint",
+        "p_202503": "disjoint",
+        "p_202504": "disjoint",
+        "p_202505": "disjoint",
+        "p_202506": "disjoint",
+        "p_202507": "disjoint",
+        "p_202508": "disjoint",
+        "p_202509": "disjoint",
+        "p_202510": "disjoint",
+        "p_202511": "disjoint",
+        "p_202512": "disjoint",
+        "p_202601": "disjoint",
+        "p_202602": "disjoint",
+        "p_202603": "disjoint",
+        "p_202604": "disjoint",
+        "p_202605": "disjoint",
+        "p_202606": "disjoint",
+        "p_202607": "disjoint",
+        "p_202608": "disjoint",
+        "p_202609": "disjoint",
+        "p_202610": "disjoint",
+        "p_202611": "range-overlap",
+        "p_202612": "range-unknown-conservative",
+        "p_default": "catch-all-unbounded"
+      }
+    },
+    {
+      "id": "C2-recommended-order-key",
+      "title": "目标：键改为 order_time + 统计就绪 + 宽限分区 + 迁移完成",
+      "scannedCount": 2,
+      "prunedCount": 36,
+      "totalPartitions": 38,
+      "pruningRate": 0.947368,
+      "scannedNames": [
+        "p_202611",
+        "p_grace"
+      ],
+      "scannedRows": 1903838,
+      "reasons": {
+        "p_202312": "disjoint",
+        "p_202401": "disjoint",
+        "p_202402": "disjoint",
+        "p_202403": "disjoint",
+        "p_202404": "disjoint",
+        "p_202405": "disjoint",
+        "p_202406": "disjoint",
+        "p_202407": "disjoint",
+        "p_202408": "disjoint",
+        "p_202409": "disjoint",
+        "p_202410": "disjoint",
+        "p_202411": "disjoint",
+        "p_202412": "disjoint",
+        "p_202501": "disjoint",
+        "p_202502": "disjoint",
+        "p_202503": "disjoint",
+        "p_202504": "disjoint",
+        "p_202505": "disjoint",
+        "p_202506": "disjoint",
+        "p_202507": "disjoint",
+        "p_202508": "disjoint",
+        "p_202509": "disjoint",
+        "p_202510": "disjoint",
+        "p_202511": "disjoint",
+        "p_202512": "disjoint",
+        "p_202601": "disjoint",
+        "p_202602": "disjoint",
+        "p_202603": "disjoint",
+        "p_202604": "disjoint",
+        "p_202605": "disjoint",
+        "p_202606": "disjoint",
+        "p_202607": "disjoint",
+        "p_202608": "disjoint",
+        "p_202609": "disjoint",
+        "p_202610": "disjoint",
+        "p_202611": "range-overlap",
+        "p_202612": "disjoint",
+        "p_grace": "range-overlap"
+      }
+    }
+  ],
+  "migration": {
+    "rows": 48000000,
+    "perRowRewriteSeconds": 0.005,
+    "windowHours": 8,
+    "windowSeconds": 28800,
+    "workSeconds": 240000,
+    "workHours": 66.666667,
+    "rawConcurrency": 8.333333,
+    "requiredConcurrency": 9,
+    "finishHoursWithRequired": 7.407407,
+    "finishHoursWithOneLess": 8.333333,
+    "withinWindow": true,
+    "formula": "C = ceil(迁移行数 × 每行重写耗时 / 维护窗口秒数)",
+    "redistributionTargetMonths": 47,
+    "redistributionRows": 48000000,
+    "redistributionMoves": [
+      {
+        "partition": "p_202001",
+        "rows": 670160,
+        "weight": 442000
+      },
+      {
+        "partition": "p_202002",
+        "rows": 637047,
+        "weight": 420160
+      },
+      {
+        "partition": "p_202003",
+        "rows": 764057,
+        "weight": 503929
+      },
+      {
+        "partition": "p_202004",
+        "rows": 771699,
+        "weight": 508969
+      },
+      {
+        "partition": "p_202005",
+        "rows": 820437,
+        "weight": 541114
+      },
+      {
+        "partition": "p_202006",
+        "rows": 828641,
+        "weight": 546525
+      },
+      {
+        "partition": "p_202007",
+        "rows": 836927,
+        "weight": 551990
+      },
+      {
+        "partition": "p_202008",
+        "rows": 845297,
+        "weight": 557510
+      },
+      {
+        "partition": "p_202009",
+        "rows": 896438,
+        "weight": 591240
+      },
+      {
+        "partition": "p_202010",
+        "rows": 948517,
+        "weight": 625588
+      },
+      {
+        "partition": "p_202011",
+        "rows": 1088638,
+        "weight": 718004
+      },
+      {
+        "partition": "p_202012",
+        "rows": 1187486,
+        "weight": 783199
+      },
+      {
+        "partition": "p_202101",
+        "rows": 755154,
+        "weight": 498057
+      },
+      {
+        "partition": "p_202102",
+        "rows": 717840,
+        "weight": 473447
+      },
+      {
+        "partition": "p_202103",
+        "rows": 860959,
+        "weight": 567840
+      },
+      {
+        "partition": "p_202104",
+        "rows": 869570,
+        "weight": 573519
+      },
+      {
+        "partition": "p_202105",
+        "rows": 924489,
+        "weight": 609741
+      },
+      {
+        "partition": "p_202106",
+        "rows": 933734,
+        "weight": 615838
+      },
+      {
+        "partition": "p_202107",
+        "rows": 943072,
+        "weight": 621997
+      },
+      {
+        "partition": "p_202108",
+        "rows": 952503,
+        "weight": 628217
+      },
+      {
+        "partition": "p_202109",
+        "rows": 1010129,
+        "weight": 666224
+      },
+      {
+        "partition": "p_202110",
+        "rows": 1068812,
+        "weight": 704928
+      },
+      {
+        "partition": "p_202111",
+        "rows": 1226704,
+        "weight": 809065
+      },
+      {
+        "partition": "p_202112",
+        "rows": 1338089,
+        "weight": 882528
+      },
+      {
+        "partition": "p_202201",
+        "rows": 850926,
+        "weight": 561223
+      },
+      {
+        "partition": "p_202202",
+        "rows": 808881,
+        "weight": 533492
+      },
+      {
+        "partition": "p_202203",
+        "rows": 970151,
+        "weight": 639857
+      },
+      {
+        "partition": "p_202204",
+        "rows": 979852,
+        "weight": 646255
+      },
+      {
+        "partition": "p_202205",
+        "rows": 1041737,
+        "weight": 687071
+      },
+      {
+        "partition": "p_202206",
+        "rows": 1052155,
+        "weight": 693942
+      },
+      {
+        "partition": "p_202207",
+        "rows": 1062676,
+        "weight": 700881
+      },
+      {
+        "partition": "p_202208",
+        "rows": 1073303,
+        "weight": 707890
+      },
+      {
+        "partition": "p_202209",
+        "rows": 1138239,
+        "weight": 750718
+      },
+      {
+        "partition": "p_202210",
+        "rows": 1204365,
+        "weight": 794331
+      },
+      {
+        "partition": "p_202211",
+        "rows": 1382282,
+        "weight": 911675
+      },
+      {
+        "partition": "p_202212",
+        "rows": 1507793,
+        "weight": 994455
+      },
+      {
+        "partition": "p_202301",
+        "rows": 958845,
+        "weight": 632400
+      },
+      {
+        "partition": "p_202302",
+        "rows": 911467,
+        "weight": 601152
+      },
+      {
+        "partition": "p_202303",
+        "rows": 1093189,
+        "weight": 721006
+      },
+      {
+        "partition": "p_202304",
+        "rows": 1104123,
+        "weight": 728217
+      },
+      {
+        "partition": "p_202305",
+        "rows": 1173856,
+        "weight": 774209
+      },
+      {
+        "partition": "p_202306",
+        "rows": 1185594,
+        "weight": 781951
+      },
+      {
+        "partition": "p_202307",
+        "rows": 1197451,
+        "weight": 789771
+      },
+      {
+        "partition": "p_202308",
+        "rows": 1209424,
+        "weight": 797668
+      },
+      {
+        "partition": "p_202309",
+        "rows": 1282595,
+        "weight": 845927
+      },
+      {
+        "partition": "p_202310",
+        "rows": 1357108,
+        "weight": 895072
+      },
+      {
+        "partition": "p_202311",
+        "rows": 1557589,
+        "weight": 1027298
+      }
+    ]
+  },
+  "granularity": {
+    "horizonDays": 1096,
+    "maxPartitions": 1000,
+    "maxOverScan": 1.2,
+    "rows": [
+      {
+        "unit": "day",
+        "granDays": 1,
+        "partitions": 1096,
+        "scanLastMonth": 30,
+        "overScanFactor": 1,
+        "metaKB": 8768,
+        "tooMany": true
+      },
+      {
+        "unit": "week",
+        "granDays": 7,
+        "partitions": 157,
+        "scanLastMonth": 5,
+        "overScanFactor": 1.166667,
+        "metaKB": 1256,
+        "tooMany": false
+      },
+      {
+        "unit": "month",
+        "granDays": 30,
+        "partitions": 36,
+        "scanLastMonth": 1,
+        "overScanFactor": 1,
+        "metaKB": 288,
+        "tooMany": false
+      },
+      {
+        "unit": "quarter",
+        "granDays": 92,
+        "partitions": 12,
+        "scanLastMonth": 1,
+        "overScanFactor": 3.066667,
+        "metaKB": 96,
+        "tooMany": false
+      },
+      {
+        "unit": "year",
+        "granDays": 365,
+        "partitions": 3,
+        "scanLastMonth": 1,
+        "overScanFactor": 12.166667,
+        "metaKB": 24,
+        "tooMany": false
+      }
+    ],
+    "recommended": "month"
+  },
+  "strategyComparison": {
+    "workload": [
+      {
+        "id": "last-month",
+        "scannedRange": 1,
+        "weight": 0.6
+      },
+      {
+        "id": "last-quarter",
+        "scannedRange": 3,
+        "weight": 0.2
+      },
+      {
+        "id": "last-year",
+        "scannedRange": 12,
+        "weight": 0.15
+      },
+      {
+        "id": "one-day",
+        "scannedRange": 1,
+        "weight": 0.05
+      }
+    ],
+    "weights": {
+      "pruning": 0.7,
+      "balance": 0.3
+    },
+    "pruningWeight": 0.7,
+    "wBalance": 0.3,
+    "range": {
+      "scheme": "time-range-monthly",
+      "partitions": 36,
+      "pruningRateLastMonth": 0.972222,
+      "weightedPruningRate": 0.915278,
+      "hotspotDegree": 1,
+      "maxWriteShare": 1,
+      "writeSkewRatio": 36
+    },
+    "hash": {
+      "scheme": "hash-16-on-order-id",
+      "partitions": 16,
+      "pruningRateLastMonth": 0,
+      "weightedPruningRate": 0,
+      "hotspotDegree": 0.062725,
+      "maxWriteShare": 0.062725,
+      "writeSkewRatio": 1.0036,
+      "hashDistribution": {
+        "buckets": 16,
+        "sampleSize": 160000,
+        "counts": [
+          10024,
+          9994,
+          10036,
+          10024,
+          9976,
+          10036,
+          10006,
+          9976,
+          9976,
+          10006,
+          9964,
+          9976,
+          10024,
+          9964,
+          9994,
+          10024
+        ],
+        "shares": [
+          0.06265,
+          0.062463,
+          0.062725,
+          0.06265,
+          0.06235,
+          0.062725,
+          0.062537,
+          0.06235,
+          0.06235,
+          0.062537,
+          0.062275,
+          0.06235,
+          0.06265,
+          0.062275,
+          0.062463,
+          0.06265
+        ],
+        "maxShare": 0.062725,
+        "skewRatio": 1.0036,
+        "topBucket": 2
+      }
+    },
+    "ranking": [
+      {
+        "scheme": "time-range-monthly",
+        "pruningRate": 0.915278,
+        "hotspotDegree": 1,
+        "score": 0.640695
+      },
+      {
+        "scheme": "hash-16-on-order-id",
+        "pruningRate": 0,
+        "hotspotDegree": 0.062725,
+        "score": 0.281183
+      }
+    ],
+    "winner": "time-range-monthly",
+    "crossoverPruningWeight": 0.505937,
+    "robustToWeights": [
+      {
+        "w": 0.5,
+        "winner": "hash"
+      },
+      {
+        "w": 0.6,
+        "winner": "range"
+      },
+      {
+        "w": 0.7,
+        "winner": "range"
+      },
+      {
+        "w": 0.8,
+        "winner": "range"
+      },
+      {
+        "w": 0.9,
+        "winner": "range"
+      }
+    ]
+  },
+  "sensitivity": {
+    "partitionKey": {
+      "point": "order_time",
+      "robust": true,
+      "crossoverPruningWeight": 0.505937,
+      "assumedPruningWeight": 0.7,
+      "weightBand": [
+        0.56,
+        0.84
+      ]
+    },
+    "statsRefresh": {
+      "pointIntervalHours": 24,
+      "band20pct": [
+        19.2,
+        28.8
+      ],
+      "perturbedCreationBandHours": [
+        19.2,
+        28.8
+      ],
+      "within20pct": true
+    },
+    "gracePartition": {
+      "pointDays": 7,
+      "band20pct": [
+        6,
+        8
+      ],
+      "p99LagDays": 5,
+      "p995LagDays": 7,
+      "coverageAtPoint": 0.995
+    },
+    "migrationConcurrency": {
+      "point": 9,
+      "perturbationBand": [
+        5,
+        15
+      ]
+    }
+  },
+  "replay": {
+    "runs": 2,
+    "runA": [
+      "p_202611",
+      "p_grace"
+    ],
+    "runB": [
+      "p_202611",
+      "p_grace"
+    ],
+    "identical": true,
+    "canonicalScanJson": "{\"query\":\"202611\",\"scanned\":[\"p_202611\",\"p_grace\"]}",
+    "fingerprint": "819f6463"
+  }
+}
