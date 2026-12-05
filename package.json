@@ -1,5 +1,11 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bench:batch": "node bench/batch-import-sim.mjs",
+    "verify:batch": "node batch/verify.mjs",
+    "bench:all": "node bench/batch-import-sim.mjs && node batch/verify.mjs"
+  }
 }
