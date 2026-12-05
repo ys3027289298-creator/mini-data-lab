@@ -1,5 +1,11 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "sim:governance": "node governance/examples/governance-sim.mjs",
+    "verify:governance": "node governance/verify.mjs",
+    "verify": "bash verify.sh"
+  }
 }

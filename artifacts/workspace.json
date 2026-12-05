@@ -1,0 +1,17 @@
+{
+  "root": "/home/ys/feedback/uidreczz28hw12eFk2k",
+  "B": "/home/ys/feedback/uidreczz28hw12eFk2k",
+  "sha": "335ecb29b1b7cbebfbecff08478ba71cb5b5597c",
+  "wslDistro": "Ubuntu-24.04",
+  "source": {
+    "owner": "ys3027289298-creator",
+    "repo": "mini-data-lab",
+    "sha": "335ecb29b1b7cbebfbecff08478ba71cb5b5597c"
+  },
+  "fork": {
+    "owner": "ys3027289298-creator",
+    "repo": "mini-data-lab",
+    "cloneUrl": "https://github.com/ys3027289298-creator/mini-data-lab.git"
+  },
+  "at": "2026-12-05T17:20:45.651Z"
+}

@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "node": "v18.19.1",
+  "command": "node governance/verify.mjs",
+  "checks": [
+    {
+      "name": "同一份结构两次生成字节相同（输入顺序无关）",
+      "ok": true
+    },
+    {
+      "name": "同一份结构两次生成哈希相同",
+      "ok": true
+    },
+    {
+      "name": "手写文档的漂移可被检出（新增、删除、类型变更）",
+      "ok": true
+    },
+    {
+      "name": "从实际结构生成的字典与实际结构零漂移",
+      "ok": true
+    },
+    {
+      "name": "覆盖率恰好是已登记 / 日志出现",
+      "ok": true
+    },
+    {
+      "name": "日志为空时覆盖率无定义而不是 0 或 1",
+      "ok": true
+    },
+    {
+      "name": "影响面取注册与日志的并集，未登记读取方单列",
+      "ok": true
+    },
+    {
+      "name": "通知提前量由下游发布周期决定（取最长）",
+      "ok": true
+    },
+    {
+      "name": "月报至少两个月（两个周期）没读才可删",
+      "ok": true
+    },
+    {
+      "name": "连续未读窗口内不能删，超过窗口才能删",
+      "ok": true
+    },
+    {
+      "name": "从未读到的字段不能自动判可删（采集可能没覆盖）",
+      "ok": true
+    },
+    {
+      "name": "整数改字符串标为不兼容，即使运行时能隐式转换",
+      "ok": true
+    },
+    {
+      "name": "版本化是加新字段、标废旧字段、过窗口才删",
+      "ok": true
+    },
+    {
+      "name": "零影响可随便改，不需要通知",
+      "ok": true
+    },
+    {
+      "name": "非零影响必须通知并留记录",
+      "ok": true
+    },
+    {
+      "name": "紧急通道存在，但缺理由或工单会被拒",
+      "ok": true
+    },
+    {
+      "name": "字典证据：生成式零漂移、手写式有漂移",
+      "ok": true
+    },
+    {
+      "name": "依赖证据：覆盖率公式与分母",
+      "ok": true
+    },
+    {
+      "name": "废弃证据：规则阈值与仿真最小安全阈值误差 ≤ 20%",
+      "ok": true
+    },
+    {
+      "name": "结论三项都在两成误差内",
+      "ok": true
+    },
+    {
+      "name": "仿真重跑两次结果哈希一致（同一份结构/日志 → 同一份证据）",
+      "ok": true
+    }
+  ],
+  "evidence": {
+    "present": true
+  },
+  "rerunHashes": [
+    "2f7ddc84a91cdafcaf93dd205b8aea6e78be12c844ccaf5d6262403c904d98f8",
+    "2f7ddc84a91cdafcaf93dd205b8aea6e78be12c844ccaf5d6262403c904d98f8"
+  ],
+  "adopted": {
+    "dictionary": "generated from actual schema",
+    "dependency": "registry primary + access log fallback",
+    "deprecationDays": "2 cycles of the business cycle (monthly report => 62 d)"
+  }
+}

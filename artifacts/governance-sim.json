@@ -1,0 +1,213 @@
+{
+  "scenario": "orders.amount int → string; downstream typed readers broke",
+  "dictionary": {
+    "generatedFrom": "actual schema only",
+    "actualFieldCount": 5,
+    "handwrittenDriftItems": 3,
+    "handwrittenMissingInDoc": [
+      "currency"
+    ],
+    "handwrittenStaleInDoc": [
+      "legacy_channel"
+    ],
+    "handwrittenChanged": [
+      {
+        "field": "amount",
+        "key": "type",
+        "doc": "int",
+        "actual": "string"
+      }
+    ],
+    "generatedInSync": true,
+    "generatedDriftItems": 0,
+    "fingerprintA": "d5191ff19b9772843a1a2a91ba6653abeaeb10df9143358152ff602f5e745e98",
+    "fingerprintB": "d5191ff19b9772843a1a2a91ba6653abeaeb10df9143358152ff602f5e745e98",
+    "sameStructureTwiceSameBytes": true,
+    "sameStructureTwiceSameHash": true,
+    "handwrittenSeesTypeChange": true
+  },
+  "dependencies": {
+    "source": "registry (primary) + access log (fallback)",
+    "coverageFormula": "registered readers observed by the log / readers observed by the log",
+    "amount": {
+      "observedReaders": [
+        "svc-billing",
+        "svc-risk",
+        "svc-report",
+        "svc-partner"
+      ],
+      "declaredReaders": [
+        "svc-billing",
+        "svc-risk"
+      ],
+      "coverage": 0.5,
+      "unregistered": [
+        "svc-report",
+        "svc-partner"
+      ]
+    },
+    "status": {
+      "observedReaders": [
+        "svc-billing",
+        "svc-audit",
+        "svc-ml",
+        "svc-legacy"
+      ],
+      "coverage": 1
+    },
+    "overall": {
+      "defined": true,
+      "coverage": 0.7142857142857143,
+      "matched": 5,
+      "observed": 7
+    },
+    "lag": {
+      "meanDays": 8.2,
+      "maxDays": 23,
+      "logLagDays": 0,
+      "readersNeverDeclared": [
+        "svc-report",
+        "svc-partner"
+      ]
+    }
+  },
+  "deprecation": {
+    "basis": "consecutive days with no reads in the access log",
+    "monthlySchedule": [
+      0,
+      31,
+      95
+    ],
+    "cycleDays": 31,
+    "cycles": 2,
+    "thresholdDays": 62,
+    "skippedCycle": true,
+    "jitterDays": 2,
+    "minimalSafeThresholdMeasured": 64,
+    "ruleFalseDropDays": 2,
+    "ruleFalseDropExamples": [
+      93,
+      94
+    ],
+    "oneCycleFalseDropDays": 33,
+    "oneCycleFalseDropExamples": [
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "legacyFieldVerdict": {
+      "drop": true,
+      "reason": "window_elapsed",
+      "daysSince": 75,
+      "lastDay": 45,
+      "readers": [
+        "svc-legacy"
+      ]
+    }
+  },
+  "changeProcess": {
+    "change": {
+      "field": "amount",
+      "from": "int",
+      "to": "string"
+    },
+    "schemaCompatibilityBreaking": true,
+    "governanceClassify": {
+      "breaking": true,
+      "versioned": true,
+      "reason": "type_change_is_incompatible"
+    },
+    "impactReaders": [
+      "svc-billing",
+      "svc-risk",
+      "svc-report",
+      "svc-partner"
+    ],
+    "unregisteredInNotificationList": [
+      "svc-report",
+      "svc-partner"
+    ],
+    "noticeLeadTimeDays": 31,
+    "flowSteps": [
+      "notify 4 reader(s) 31 d ahead",
+      "record in change log",
+      "add amount_v2",
+      "dual write",
+      "migrate readers",
+      "deprecate amount",
+      "drop amount after 62 d unread"
+    ],
+    "versioned": {
+      "to": "amount_v2",
+      "deprecatedAfterDays": 62,
+      "steps": [
+        "add amount_v2",
+        "dual write",
+        "migrate readers",
+        "deprecate amount",
+        "drop amount after 62 d unread"
+      ]
+    },
+    "emergencyChannel": {
+      "rejectedWithoutReason": "urgency_reason_required",
+      "rejectedWithoutTicket": "ticket_required",
+      "accepted": {
+        "ok": true,
+        "channel": "emergency",
+        "reason": "下游报表阻断",
+        "ticket": "INC-412",
+        "followUps": [
+          "notify all declared readers",
+          "record in change log",
+          "reconcile observed readers within one period"
+        ]
+      }
+    }
+  },
+  "approachRanking": [
+    {
+      "id": "centralized_service",
+      "label": "集中式字典服务",
+      "maintenanceCost": 3,
+      "aggregation": 5
+    },
+    {
+      "id": "per_table_comments",
+      "label": "各表自带注释",
+      "maintenanceCost": 2,
+      "aggregation": 2
+    }
+  ],
+  "conclusions": {
+    "dictionary": {
+      "value": 0,
+      "unit": "drift items",
+      "handwritten": 3,
+      "within20Pct": true
+    },
+    "dependency": {
+      "value": 0.5,
+      "unit": "registered/observed readers on amount",
+      "observed": 4,
+      "registered": 2,
+      "registryOnlyMisses": 2,
+      "within20Pct": true
+    },
+    "deprecation": {
+      "value": 62,
+      "unit": "days",
+      "measuredInSimulation": 64,
+      "relativeError": 0.03125,
+      "within20Pct": true
+    }
+  },
+  "determinism": {
+    "dictionaryHashA": "d5191ff19b9772843a1a2a91ba6653abeaeb10df9143358152ff602f5e745e98",
+    "dictionaryHashB": "d5191ff19b9772843a1a2a91ba6653abeaeb10df9143358152ff602f5e745e98",
+    "sameStructureTwiceSameDictionary": true,
+    "rerunHash": null,
+    "resultHash": "2f7ddc84a91cdafcaf93dd205b8aea6e78be12c844ccaf5d6262403c904d98f8"
+  }
+}
