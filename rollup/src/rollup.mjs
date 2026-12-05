@@ -35,3 +35,6 @@ export function alignWindow(from, to, granularityMs) {
   const b = bucketOf(to, granularityMs);
   return { from: a, to: b, buckets: (b - a) / granularityMs + 1 };
 }
+
+// 小时/天聚合一致性复盘：统一归桶键、迟到回补窗口、修正表、顶层去重与确定性重放
+export * from './reconcile.mjs';
