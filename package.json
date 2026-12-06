@@ -1,5 +1,12 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "verify": "bash verify.sh",
+    "demo:kpi": "node kpi/examples/run-dashboard-demo.mjs",
+    "results:kpi": "node kpi/examples/run-dashboard-demo.mjs --write",
+    "verify:kpi": "node kpi/verify.mjs"
+  }
 }

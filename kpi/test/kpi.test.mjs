@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { define, achievement, mom, spike } from '../src/kpi.mjs';
+import { define, achievement, mom, momTerm, aggregateMom, spike } from '../src/kpi.mjs';
 
 test('正常定义', () => {
   assert.equal(define('gmv', { formula: 'sum(amount)' }).ok, true);
@@ -26,6 +26,37 @@ test('环比正增长', () => {
 });
 test('基数为零', () => {
   assert.equal(mom(10, 0).reason, 'zero_base');
+});
+test('环比结果带可比标记', () => {
+  assert.equal(mom(110, 100).comparable, true);
+  assert.equal(mom(10, 0).comparable, false);
+  assert.equal(mom(0, 0).reason, 'both_zero');
+  assert.equal(mom(10, null).reason, 'missing_base');
+});
+test('口径版本不同不硬除', () => {
+  const t = momTerm(10, 100, { currentBasis: 2, previousBasis: 1 });
+  assert.equal(t.reason, 'basis_mismatch');
+  assert.equal(t.comparable, false);
+});
+test('均值按有效样本数算', () => {
+  const terms = [mom(10, 0), mom(5, 5), mom(6, 5)];
+  const r = aggregateMom(terms);
+  assert.equal(r.validSamples, 2);
+  assert.equal(r.mean, 0.1);
+});
+test('没有有效样本时均值为空而不是零', () => {
+  assert.equal(aggregateMom([mom(10, 0)]).mean, null);
+});
+test('旧口径按日历月数把空值折成零', () => {
+  // 两项有效各 5%，一项零基数按 0 计，分母固定 3
+  const terms = [mom(10, 0), mom(105, 100), mom(105, 100)];
+  const r = aggregateMom(terms, { denominator: 'calendar' });
+  assert.equal(r.mean, 0.1 / 3);
+});
+test('只修零基数仍被缺失月拉低', () => {
+  const terms = [mom(10, 0), mom(5, null), mom(105, 100)];
+  const r = aggregateMom(terms, { denominator: 'zero_base_only' });
+  assert.equal(r.mean, 0.05 / 2);
 });
 test('序列太短不判断', () => {
   assert.equal(spike([1, 2]).reason, 'too_short');
