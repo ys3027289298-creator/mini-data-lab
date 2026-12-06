@@ -1,5 +1,10 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "verify:report": "node report/verify.mjs",
+    "verify": "bash verify.sh"
+  }
 }

@@ -1,0 +1,257 @@
+{
+  "task": "report-disclosure-layering",
+  "uid": "reczz28iA15GBN9R",
+  "story": "对外披露销售额虚增一成三：小计行混入明细汇总；导出重复、合并空格、分页小计、精度、空值、口径、脱敏八类问题",
+  "generatedAt": "2026-12-06T18:16:47.408Z",
+  "node": "v18.19.1",
+  "incident": {
+    "trueTotalCents": 1000000,
+    "legacyScannedCents": 1130000,
+    "overstatementCents": 130000,
+    "inflationRate": 0.13
+  },
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "事故复现：干净明细合计 1,000,000 分（10,000.00 元），其中 1 行金额未知",
+      "ok": true,
+      "value": {
+        "trueTotalCents": 1000000,
+        "displayYuan": "10,000.00",
+        "knownRows": 11,
+        "unknownRows": 1
+      }
+    },
+    {
+      "name": "旧路径扫混表：1,130,000 分，虚增率恰好 13.00%",
+      "ok": true,
+      "value": {
+        "trueTotalCents": 1000000,
+        "legacyScannedCents": 1130000,
+        "overstatementCents": 130000,
+        "inflationRate": 0.13
+      }
+    },
+    {
+      "name": "旧扫描函数本身不认识类型标记，反证分层必须在取数集合上强制",
+      "ok": true,
+      "value": {
+        "legacyScanSumsEveryRow": true
+      }
+    },
+    {
+      "name": "I1：分组视图里的明细与数据层是同一批对象引用，集合不多不少",
+      "ok": true,
+      "value": {
+        "detailCount": 12,
+        "sameReferences": true
+      }
+    },
+    {
+      "name": "勾稽链：类别小计之和 = 页小计之和 = 总计 = 明细分合计 = 1,000,000 分",
+      "ok": true,
+      "value": {
+        "groupSubtotalSumCents": 1000000,
+        "pageSubtotalSumCents": 1000000,
+        "grandTotalCents": 1000000
+      }
+    },
+    {
+      "name": "I 系列不变量审计（runDisclosureAudit）全部通过",
+      "ok": true,
+      "value": {
+        "total": 11,
+        "passed": 11,
+        "checks": [
+          {
+            "name": "I1-计算集合等于原始明细集合",
+            "ok": true
+          },
+          {
+            "name": "I2-总计等于明细分合计",
+            "ok": true
+          },
+          {
+            "name": "I2-类别小计之和等于总计",
+            "ok": true
+          },
+          {
+            "name": "I5-页小计之和等于全量总计",
+            "ok": true
+          },
+          {
+            "name": "I5-末页页小计不等于总计（防止把末页当全量）",
+            "ok": true
+          },
+          {
+            "name": "I5-页小计标签带页码与作用域",
+            "ok": true
+          },
+          {
+            "name": "I5-总计标签带全量与行数",
+            "ok": true
+          },
+          {
+            "name": "I4-每行都有合法 row_type 标记",
+            "ok": true
+          },
+          {
+            "name": "I4-导出按 detail 过滤后的合计等于总计",
+            "ok": true
+          },
+          {
+            "name": "I4-导出明细的维度列无空单元格（不合并单元格）",
+            "ok": true
+          },
+          {
+            "name": "I7-导出文件不含脱敏前原值",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "导出标记：12 明细 / 3 类别小计 / 1 总计，每行都有 row_type 与 row_label",
+      "ok": true,
+      "value": {
+        "detail": 12,
+        "subtotal": 3,
+        "page_subtotal": 0,
+        "grand_total": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "CSV 往返：下游解析导出文件并按 row_type=detail 汇总，得到 10,000.00 元",
+      "ok": true,
+      "value": {
+        "csvRows": 16,
+        "detailRows": 12,
+        "downstreamTotalCents": 1000000,
+        "displayYuan": "10,000.00"
+      }
+    },
+    {
+      "name": "合并单元格修复：CSV 中每条明细的 category 都有值，无空类别格",
+      "ok": true,
+      "value": {
+        "blankCategoryCells": 0,
+        "electronicsRepeated": 6
+      }
+    },
+    {
+      "name": "对照证据：下游若不过滤类型、整张 CSV 求和会得到 3,000,000 分（三倍）",
+      "ok": true,
+      "value": {
+        "naiveAllRowsCents": 3000000,
+        "correctDetailOnlyCents": 1000000
+      }
+    },
+    {
+      "name": "脱敏在数据层：导出文件中手机号/邮箱原值均不存在，掩码值存在",
+      "ok": true,
+      "value": {
+        "phoneD1": "138****8000",
+        "emailD1": "a***@example.com"
+      }
+    },
+    {
+      "name": "分页：三页页小计为 5300/4500/200 元，末页 200 元不是全量 10,000 元",
+      "ok": true,
+      "value": {
+        "pages": [
+          {
+            "page": 1,
+            "subtotalYuan": "5,300.00",
+            "label": "页小计（第 1 页 / 共 3 页，仅含本页 5 行）"
+          },
+          {
+            "page": 2,
+            "subtotalYuan": "4,500.00",
+            "label": "页小计（第 2 页 / 共 3 页，仅含本页 5 行）"
+          },
+          {
+            "page": 3,
+            "subtotalYuan": "200.00",
+            "label": "页小计（第 3 页 / 共 3 页，仅含本页 2 行）"
+          }
+        ],
+        "grandLabel": "总计（全量明细，共 12 行）",
+        "grandYuan": "10,000.00"
+      }
+    },
+    {
+      "name": "精度：200,000 条分单位明细的整数和与逐条相加完全相等",
+      "ok": true,
+      "value": {
+        "exactCents": 99796219,
+        "exactYuanText": "997,962.19",
+        "floatYuanSum": 997962.1900000044,
+        "floatNoiseYuan": 4.423782229423523e-9
+      }
+    },
+    {
+      "name": "空值语义：[100, 未知, 300] 的正确均值是 200（只算两条已知），零填充是 133.33",
+      "ok": true,
+      "value": {
+        "correctMeanCents": 200,
+        "known": 2,
+        "unknown": 1,
+        "legacyZeroFillMean": 133.33333333333334
+      }
+    },
+    {
+      "name": "口径事故：不回溯时切换月 2026-03 检出 13.82% 陡降，归因口径切换",
+      "ok": true,
+      "value": {
+        "period": "2026-03",
+        "dropRatio": 0.13821138211382114,
+        "fromCaliber": "v1",
+        "toCaliber": "v2",
+        "prevTotalCents": 1230000,
+        "currentTotalCents": 1060000,
+        "attributedTo": "caliber_switch"
+      }
+    },
+    {
+      "name": "口径修复 A：历史回溯到 v2（剔除运费）后陡降消失，2 月→3 月增长 0.95%",
+      "ok": true,
+      "value": {
+        "febCents": 1050000,
+        "marCents": 1060000,
+        "momGrowth": 0.009523809523809525
+      }
+    },
+    {
+      "name": "口径修复 B：新旧并存窗口（2026-03/04）每个期间 v1、v2 两个版本都可查",
+      "ok": true,
+      "value": {
+        "policy": {
+          "switchPeriod": "2026-03",
+          "closeCycle": "monthly-close",
+          "dualRunPeriods": [
+            "2026-03",
+            "2026-04"
+          ],
+          "current": "v2"
+        },
+        "series": [
+          {
+            "period": "2026-03",
+            "v1": 1240000,
+            "v2": 1060000
+          },
+          {
+            "period": "2026-04",
+            "v1": 1240000,
+            "v2": 1060000
+          }
+        ]
+      }
+    }
+  ]
+}
