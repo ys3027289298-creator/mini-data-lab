@@ -1,5 +1,9 @@
 {
   "name": "mini-data-lab",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo:incident": "node scripts/incident_demo.mjs"
+  }
 }

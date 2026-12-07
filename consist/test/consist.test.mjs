@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { quorum, guaranteesLatest, happensBefore, concurrent, mergeVector } from '../src/consist.mjs';
+import { quorum, guaranteesLatest, happensBefore, concurrent, mergeVector, versionsMatch, shouldPassthrough, createTableVersion } from '../src/consist.mjs';
 
 test('五副本的法定人数是三', () => {
   assert.deepEqual(quorum(5), { read: 3, write: 3 });
@@ -41,4 +41,41 @@ test('合并取最大', () => {
 });
 test('合并补新键', () => {
   assert.deepEqual(mergeVector({}, { c: 1 }), { c: 1 });
+});
+
+// ---- 宽表版本号与缓存穿透判定 ----
+test('版本相同才可复用缓存', () => {
+  assert.equal(versionsMatch(3, 3), true);
+  assert.equal(versionsMatch(2, 3), false);
+});
+test('版本缺失或非整数不算匹配', () => {
+  assert.equal(versionsMatch(null, 1), false);
+  assert.equal(versionsMatch(undefined, 1), false);
+  assert.equal(versionsMatch(1.5, 1.5), false);
+});
+test('版本对不上就要穿透', () => {
+  assert.equal(shouldPassthrough(1, 2), true);
+  assert.equal(shouldPassthrough(2, 2), false);
+  assert.equal(shouldPassthrough(null, 1), true);
+});
+test('元数据初始版本', () => {
+  const m = createTableVersion({ version: 1 });
+  assert.equal(m.version, 1);
+  assert.equal(m.rebuiltAt, null);
+});
+test('重建之后版本加一并记录时间', () => {
+  let t = 0;
+  const m = createTableVersion({ version: 7, now: () => t });
+  t = 12345;
+  const r = m.rebuild();
+  assert.deepEqual(r, { version: 8, rebuiltAt: 12345 });
+  assert.equal(m.version, 8);
+  assert.equal(m.rebuiltAt, 12345);
+  assert.deepEqual(m.snapshot(), { version: 8, rebuiltAt: 12345 });
+});
+test('多次重建版本递增', () => {
+  const m = createTableVersion({ version: 1 });
+  m.rebuild();
+  m.rebuild();
+  assert.equal(m.version, 3);
 });

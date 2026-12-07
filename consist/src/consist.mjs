@@ -43,3 +43,34 @@ export function mergeVector(a, b) {
   for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, v);
   return out;
 }
+
+// ---- 宽表版本一致性：重建加一，缓存版本对不上就穿透 ----
+
+// 版本是否一致：缓存条目自带的版本与宽表元数据当前版本相等才允许用缓存
+export function versionsMatch(cachedVersion, tableVersion) {
+  return Number.isInteger(cachedVersion) && Number.isInteger(tableVersion) && cachedVersion === tableVersion;
+}
+
+// 读路径决策：版本对不上（含缓存没有版本）就要穿透到数据库
+export function shouldPassthrough(cachedVersion, tableVersion) {
+  return !versionsMatch(cachedVersion, tableVersion);
+}
+
+// 宽表元数据里的版本号：每天定时任务重建完宽表之后 +1。
+// 离线读的是当天重建完的表（新版本），线上缓存可能还停在昨天的版本；
+// 版本号就是两边约定的一致性标尺。
+export function createTableVersion({ version = 1, now = () => Date.now() } = {}) {
+  let current = version;
+  let rebuiltAt = null;
+  return {
+    get version() { return current; },
+    get rebuiltAt() { return rebuiltAt; },
+    // 重建完成后调用：版本加一，记录重建时间
+    rebuild() {
+      current += 1;
+      rebuiltAt = now();
+      return { version: current, rebuiltAt };
+    },
+    snapshot() { return { version: current, rebuiltAt }; },
+  };
+}
