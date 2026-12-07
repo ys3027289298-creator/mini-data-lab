@@ -1,0 +1,158 @@
+{
+  "at": "2026-12-08T00:00:00Z",
+  "target": 10000,
+  "dataset": {
+    "channels": 7,
+    "users": {
+      "c1": 50000,
+      "c2": 27861,
+      "c3": 15120,
+      "c4": 3911,
+      "m1": 900,
+      "m2": 800,
+      "m3": 600
+    },
+    "total": 99192
+  },
+  "baseline": 0.20849614888297444,
+  "quota": {
+    "issue": "按比例取整后没有补足；缺口全部落在最后处理的层",
+    "plainFloor": {
+      "quotas": {
+        "c1": 5040,
+        "c2": 2808,
+        "c3": 1524,
+        "c4": 394,
+        "m1": 90,
+        "m2": 80,
+        "m3": 60
+      },
+      "sum": 9996,
+      "shortfall": 4
+    },
+    "batchGranular10": {
+      "quotas": {
+        "c1": 5040,
+        "c2": 2800,
+        "c3": 1520,
+        "c4": 390,
+        "m1": 90,
+        "m2": 80,
+        "m3": 60
+      },
+      "shortfall": 20
+    },
+    "shortfall": 20,
+    "exact": {
+      "quotas": {
+        "c1": 5041,
+        "c2": 2809,
+        "c3": 1524,
+        "c4": 394,
+        "m1": 91,
+        "m2": 81,
+        "m3": 60
+      },
+      "verified": {
+        "ok": true,
+        "sum": 10000,
+        "over": [],
+        "short": 0,
+        "negative": [],
+        "nonInteger": []
+      }
+    }
+  },
+  "experiments": {
+    "issue": "同一份数据、同一次改动，层的处理顺序不同导致结论相反",
+    "runs": [
+      {
+        "lastTouched": "m3",
+        "quotas": {
+          "c1": 5040,
+          "c2": 2800,
+          "c3": 1520,
+          "c4": 390,
+          "m1": 90,
+          "m2": 80,
+          "m3": 40
+        },
+        "reading": 0.20803212851405622,
+        "baseline": 0.20849614888297444,
+        "diff": -0.00046402036891821097,
+        "conclusion": "negative"
+      },
+      {
+        "lastTouched": "c4",
+        "quotas": {
+          "c1": 5040,
+          "c2": 2800,
+          "c3": 1520,
+          "c4": 370,
+          "m1": 90,
+          "m2": 80,
+          "m3": 60
+        },
+        "reading": 0.20863453815261043,
+        "baseline": 0.20849614888297444,
+        "diff": 0.00013838926963599674,
+        "conclusion": "positive"
+      }
+    ],
+    "reversal": true,
+    "after": {
+      "first": {
+        "weighted": 0.2084986617463973,
+        "simple": 0.20850000000000002,
+        "baseline": 0.20849614888297444,
+        "diff": 0.000002512863422871048,
+        "conclusion": "positive"
+      },
+      "second": {
+        "weighted": 0.2084986617463973,
+        "simple": 0.20850000000000002,
+        "baseline": 0.20849614888297444,
+        "diff": 0.000002512863422871048,
+        "conclusion": "positive"
+      },
+      "replayIdentical": true,
+      "sameConclusion": true
+    }
+  },
+  "smallStrata": {
+    "threshold": 0.01,
+    "below": [
+      "m3",
+      "m2",
+      "m1"
+    ],
+    "mapping": {
+      "m2": "m1",
+      "m3": "m1"
+    },
+    "after": {
+      "c1": 50000,
+      "c2": 27861,
+      "c3": 15120,
+      "c4": 3911,
+      "m1": 2300
+    }
+  },
+  "combined": {
+    "layersBefore": 7,
+    "layersAfter": 5,
+    "quotas": {
+      "c1": 5041,
+      "c2": 2809,
+      "c3": 1524,
+      "c4": 394,
+      "m1": 232
+    },
+    "quotaOk": true,
+    "homogeneityMapping": {},
+    "weighted": 0.20849866174639728,
+    "simple": 0.20849952646387432,
+    "bias": -8.647174770393118e-7,
+    "assumptionsHold": true
+  }
+}
