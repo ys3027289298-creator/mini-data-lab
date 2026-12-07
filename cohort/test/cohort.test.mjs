@@ -25,6 +25,30 @@ test('同期群按名称排序', () => {
   const r = retention([{ cohort: 'b', period: 0 }, { cohort: 'a', period: 0 }]);
   assert.equal(r[0].cohort, 'a');
 });
+test('分母固定为初始人数，不随活跃行膨胀', () => {
+  const r = retention([
+    { id: 1, cohort: 'a', period: 0 },
+    { id: 2, cohort: 'a', period: 0 },
+    { id: 1, cohort: 'a', period: 1 },
+  ], { periods: 2 });
+  assert.equal(r[0].total, 2);
+  assert.equal(r[0].rates[1], 0.5);
+});
+test('同一用户同期多条活跃只算一次', () => {
+  const r = retention([
+    { id: 1, cohort: 'a', period: 0 },
+    { id: 1, cohort: 'a', period: 0 },
+    { id: 1, cohort: 'a', period: 1 },
+    { id: 1, cohort: 'a', period: 1 },
+  ], { periods: 2 });
+  assert.equal(r[0].total, 1);
+  assert.equal(r[0].rates[1], 1);
+});
+test('分群时固化的初始人数优先于推导值', () => {
+  const r = retention([{ id: 1, cohort: 'a', period: 0 }], { periods: 1, sizes: { a: 4 } });
+  assert.equal(r[0].total, 4);
+  assert.equal(r[0].rates[0], 0.25);
+});
 test('对比同一周期', () => {
   const a = { rates: [1, 0.5] };
   const b = { rates: [1, 0.3] };
